@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.secureapp.controller.RecordsController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-background-color: #111827;">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+            <Label text="Records Management" style="-fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Back to Dashboard" onAction="#backToDashboard"/>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox spacing="20">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <TableView fx:id="recordsTable" prefWidth="560">
+                <columns>
+                    <TableColumn fx:id="idColumn" text="ID" prefWidth="60"/>
+                    <TableColumn fx:id="titleColumn" text="Title" prefWidth="150"/>
+                    <TableColumn fx:id="descriptionColumn" text="Description" prefWidth="230"/>
+                    <TableColumn fx:id="categoryColumn" text="Category" prefWidth="120"/>
+                </columns>
+            </TableView>
+
+            <VBox spacing="12" prefWidth="300">
+                <Label text="Record Form" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+                <TextField fx:id="titleField" promptText="Title"/>
+                <TextArea fx:id="descriptionArea" promptText="Description" prefRowCount="6"/>
+                <TextField fx:id="categoryField" promptText="Category"/>
+
+                <Button text="Create" maxWidth="Infinity" onAction="#createRecord"/>
+                <Button text="Update Selected" maxWidth="Infinity" onAction="#updateRecord"/>
+                <Button text="Delete Selected" maxWidth="Infinity" onAction="#deleteRecord"/>
+                <Button text="Clear Form" maxWidth="Infinity" onAction="#clearForm"/>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>
